@@ -1,43 +1,76 @@
-// Every tuning number of Pocket Quarry in one place: the world's size, the blocks, the player's
-// body and speed, and how far it reaches. Tiles are the unit of length; seconds the unit of time.
-
-/** The fixed simulation step, in seconds. */
-export const STEP = 1 / 60;
-/** The drawing surface, in pixels; the canvas is scaled to the window. */
-export const VIEW = { width: 1280, height: 720 };
-/** One tile on screen, in pixels. */
-export const TILE = 32;
-/** The world, in tiles. */
-export const WORLD = { width: 72, height: 44, surface: 14 };
-/** How many gems a world hides, and how many lava pools lie at its bottom. */
-export const GEMS = 6;
-export const LAVA_POOLS = 4;
-/** Every this many seconds each loose block with air under it falls one tile: the twist. */
-export const FALL_EVERY = 0.12;
+// Rootrise — block kinds, palette and tuning constants. One small world, five block kinds.
 
 export const AIR = 0;
-export const GRASS = 1;
-export const DIRT = 2;
-export const STONE = 3;
-export const SAND = 4;
-export const GEM = 5;
-export const LAVA = 6;
-export const BEDROCK = 7;
+export const LOAM = 1;   // the island's living soil: spores only take root in it
+export const SLATE = 2;  // the island's cold bone, good for bridging
+export const SPORE = 3;  // a seed sitting in the soil, waiting to rise
+export const STALK = 4;  // grown living block, climbable
+export const BLOOM = 5;  // the ember at the top of a stalk
 
-/** Each block kind: its name, its flat colour, whether it is solid, and whether it falls when nothing holds it. */
+// Tile indices into the 4x4 procedural texture atlas made in textures.js.
+export const TILE = {
+  loamTop: 0,
+  loamSide: 1,
+  slate: 2,
+  stalkSide: 3,
+  stalkTop: 4,
+  sporeTop: 5,
+  sporeSide: 6,
+  bloomSide: 7,
+  bloomTop: 8,
+  slateTop: 9,
+};
+
 export const BLOCKS = [
-  { name: 'Air', color: null, solid: false, loose: false },
-  { name: 'Grass', color: '#4f9a3a', solid: true, loose: false },
-  { name: 'Dirt', color: '#8a5a36', solid: true, loose: false },
-  { name: 'Stone', color: '#7b7f87', solid: true, loose: false },
-  { name: 'Sand', color: '#d8c27a', solid: true, loose: true },
-  { name: 'Gem', color: '#43d1e0', solid: true, loose: false },
-  { name: 'Lava', color: '#e2541c', solid: false, loose: false },
-  { name: 'Bedrock', color: '#2c2d33', solid: true, loose: false },
+  null,
+  { id: LOAM,  name: 'Loam',  solid: true,  soil: true,  climb: false, glow: false, tiles: { top: TILE.loamTop,  side: TILE.loamSide,  bottom: TILE.loamSide } },
+  { id: SLATE, name: 'Slate', solid: true,  soil: false, climb: false, glow: false, tiles: { top: TILE.slateTop, side: TILE.slate,     bottom: TILE.slate } },
+  { id: SPORE, name: 'Spore', solid: false, soil: false, climb: false, glow: false, tiles: { top: TILE.sporeTop,  side: TILE.sporeSide,  bottom: TILE.sporeSide } },
+  { id: STALK, name: 'Stalk', solid: true,  soil: false, climb: true,  glow: false, tiles: { top: TILE.stalkTop,  side: TILE.stalkSide,  bottom: TILE.stalkTop } },
+  { id: BLOOM, name: 'Bloom', solid: true,  soil: false, climb: false, glow: true,  tiles: { top: TILE.bloomTop,  side: TILE.bloomSide,  bottom: TILE.bloomSide } },
 ];
 
-/** The blocks the player can place, in hotbar order (keys 1 to 3); grass digs out as dirt. */
-export const HOTBAR = [DIRT, SAND, STONE];
+// The hotbar: what you can place, in key order 1-4.
+export const HOTBAR = [
+  { block: SPORE, key: '1', label: 'Spore' },
+  { block: LOAM,  key: '2', label: 'Loam' },
+  { block: SLATE, key: '3', label: 'Slate' },
+  { block: BLOOM, key: '4', label: 'Bloom' },
+];
 
-export const PLAYER = { width: 0.75, height: 1.7, speed: 6, jump: 11.5, gravity: 32, reach: 4.5 };
-export const BEST_KEY = 'pocket-quarry-best';
+export const START_STOCK = { [SPORE]: 6, [LOAM]: 18, [SLATE]: 10, [BLOOM]: 0 };
+
+export const WORLD = {
+  width: 96,
+  depth: 96,
+  height: 56,
+  chunk: 16,
+  islandRadius: 29,
+  spawnX: 48.5,
+  spawnZ: 48.5,
+  voidY: -7,
+};
+
+export const TUNING = {
+  goalEmbers: 15,
+  reach: 5.6,
+  walkSpeed: 4.7,
+  sprintSpeed: 6.4,
+  gravity: 27,
+  jumpSpeed: 8.4,
+  climbSpeed: 4.6,
+  playerHalf: 0.3,
+  playerHeight: 1.78,
+  eyeHeight: 1.62,
+  // The twist's clock: spores take root quietly, then rise.
+  sporeWait: 0.75,
+  segmentTime: 0.95,
+  bloomDelay: 0.6,
+  minSegments: 2,
+  maxSegments: 4,
+  // The island rots from its rim inward, and the rim keeps coming.
+  rotStartRadius: 33,
+  rotRate: 0.145,       // metres per second the rot reach shrinks
+  rotTick: 2.1,         // seconds between crumbling bursts
+  rotBlocksPerTick: 5,
+};

@@ -1,16 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Quarry</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
-</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rootrise — a garden above the void</title>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<canvas id="game" aria-label="Pocket Quarry: dig through the block ground, place blocks and bring up six gems"></canvas>
-<script type="module" src="./src/main.js"></script>
+<div id="app">
+  <canvas id="view"></canvas>
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div id="objective">
+      <div class="eyebrow">KINDLE THE BEACON</div>
+      <div class="goal"><span id="emberCount">0</span><span class="slash">/</span><span id="emberGoal">15</span><span class="unit">embers</span></div>
+      <div id="bar"><i id="barFill"></i></div>
+      <div id="rotLine"><span class="eyebrow">ROT REACH</span> <b id="rotDist">30m</b></div>
+    </div>
+
+    <div id="crosshair"><i></i><i></i></div>
+
+    <div id="hotbar"></div>
+    <div id="hint">LMB break · RMB place · W on a stalk climbs · 1–4 select</div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="screen" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
 </body>
 </html>
